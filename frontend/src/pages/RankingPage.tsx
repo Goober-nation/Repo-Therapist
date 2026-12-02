@@ -428,7 +428,7 @@ export default function RankingPage({
                         <Badge tone="neutral">Мало данных</Badge>
                       </span>
                     )}
-                    {isGradeStale(repository.gradedAt) && (
+                    {import.meta.env.MODE !== "static" && isGradeStale(repository.gradedAt) && (
                       <span
                         className="stale-badge"
                         title={`Оценка старше ${STALE_GRADE_DAYS} дней: ${formatDateTime(repository.gradedAt)}`}

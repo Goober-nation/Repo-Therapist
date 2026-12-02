@@ -12,6 +12,7 @@ GitHub Pages показывает статический снимок: 20 выб
 
 ## Участники проекта
 
+- [Goober-nation](https://github.com/Goober-nation)
 - [DeBb1Kk](https://github.com/DeBb1Kk)
 - [mashulikch](https://github.com/mashulikch)
 - [shokkazz](https://github.com/shokkazz)

@@ -115,7 +115,7 @@ export default function RepositoryOverviewPage({
   }
   const missing = missingCategories(repository)
   const gradedAt = formatDateTime(repository.gradedAt)
-  const stale = isGradeStale(repository.gradedAt)
+  const stale = import.meta.env.MODE !== "static" && isGradeStale(repository.gradedAt)
   const [forceRegrade, setForceRegrade] = useState(false)
   const forced = canForceRegrade && forceRegrade
   const modeLabel = isPrivate ? "приватный анализ (все 6 категорий)" : "публичный анализ (4 категории)"
