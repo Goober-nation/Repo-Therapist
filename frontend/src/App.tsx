@@ -462,6 +462,9 @@ export default function App() {
         {isSidebarOpen && <Sidebar activePage={activePage} onPageChange={showPage} />}
         <div className="app-workspace">
           <main className="page-content">
+            {import.meta.env.MODE === "static" && route.page === "repository" && route.org === "lct-hackaton-2026" && route.repo === "case-18-repo-health-score-team-14" && (
+              <div className="static-deep-demo"><strong>Пример углубленной оценки - доступно только администраторам</strong><p>Демонстрационные данные: безопасность 78 / 100, CI/CD 65 / 100. Значения условные и не входят в реальную оценку репозитория.</p></div>
+            )}
             {route.page === "ranking" && (
               <RankingPage
                 repositories={ranking.items}
@@ -471,7 +474,7 @@ export default function App() {
                 isLoading={ranking.isLoading}
                 error={ranking.error}
                 dynamicsDays={ranking.dynamicsDays}
-                regradeStatus={regradeStatus}
+                regradeStatus={import.meta.env.MODE === "static" ? undefined : regradeStatus}
                 compareSelection={compareSelection}
                 onToggleCompare={toggleCompare}
                 onCompare={openCompare}

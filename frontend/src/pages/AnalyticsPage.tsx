@@ -32,7 +32,7 @@ export default function AnalyticsPage({
         eyebrow="Аналитика платформы"
         title="Состояние открытых репозиториев"
         description="Сводка по всем публичным оценкам SourceCraft. Приватные оценки в неё не попадают."
-        actions={
+        actions={import.meta.env.MODE === "static" ? undefined :
           <>
             <a className="button button--secondary" href={api.exportUrl("csv")} download>
               Скачать CSV
@@ -69,7 +69,7 @@ export default function AnalyticsPage({
 
       {stats && stats.graded_repos > 0 && <StatsBody stats={stats} onOpenRepository={onOpenRepository} />}
 
-      <ServiceActivity api={api} />
+      {import.meta.env.MODE !== "static" && <ServiceActivity api={api} />}
     </div>
   )
 }
@@ -235,8 +235,7 @@ function StatsBody({ stats, onOpenRepository }: { stats: StatsResponse; onOpenRe
       </div>
 
       <p className="muted analytics-note">
-        {updated ? `Обновлено ${updated}. ` : ""}Данные кэшируются на несколько минут. Выгрузка содержит все публичные оценки: репозиторий, ссылку, Score,
-        уровень, язык и оценки четырёх публичных категорий.
+        {import.meta.env.MODE === "static" ? `Снимок данных от ${updated}. Данные не обновляются автоматически.` : `${updated ? `Обновлено ${updated}. ` : ""}Данные кэшируются на несколько минут.`}
       </p>
     </>
   )

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates every CI/CD mock repo listed in docs/ci-mock-repos.json. Runs in parallel; CI runs queue
+# Creates every CI/CD mock repo listed in data/ci-mock-repos.json. Runs in parallel; CI runs queue
 # on SourceCraft's side, allow ~5 minutes after this exits before every run has finished.
 set -euo pipefail
 D="$(dirname "$0")"

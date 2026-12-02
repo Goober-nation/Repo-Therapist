@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// TestComputeCICD_LiveMockRepos scores the real mock repos listed in docs/ci-mock-repos.json
+// TestComputeCICD_LiveMockRepos scores the real mock repos listed in data/ci-mock-repos.json
 // against the real SourceCraft API. Run with:
 //
 //	SOURCECRAFT_PAT=... go test -tags live -run LiveMockRepos ./internal/scoring/
@@ -29,7 +29,7 @@ func TestComputeCICD_LiveMockRepos(t *testing.T) {
 		t.Skip("SOURCECRAFT_PAT not set")
 	}
 
-	data, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "docs", "ci-mock-repos.json"))
+	data, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "data", "ci-mock-repos.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

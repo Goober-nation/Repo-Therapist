@@ -7,8 +7,8 @@ per-push scan, milestones (deadlines set in the past), issues (some closed), and
 triggered CI runs with chosen outcomes/durations (workflow inputs, so no extra commits).
 
 Usage: SOURCECRAFT_PAT=... generate.py [slug ...]   (no args = all repos)
-Idempotent: a repo that already has content is skipped. Writes docs/mock-repos.json.
-Issues can't be backdated (server time) — see docs/mock-repos.json "known_limits".
+Idempotent: a repo that already has content is skipped. Writes data/mock-repos.json.
+Issues can't be backdated (server time) — see data/mock-repos.json "known_limits".
 """
 import json
 import os
@@ -405,7 +405,7 @@ def main():
     for t in threads:
         t.join()
 
-    out = ROOT / "docs" / "mock-repos.json"
+    out = ROOT / "data" / "mock-repos.json"
     doc = json.loads(out.read_text()) if out.exists() else {}
     doc.update({
         "purpose": "Full grading fixtures on real SourceCraft (backlog phase 8): every category has data, levels vary. Created by scripts/mock-repos/full/generate.py.",

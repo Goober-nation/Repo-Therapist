@@ -97,3 +97,11 @@ data/
 *.db
 *volume*/
 .claude/
+
+# Public fixture data and assets for the static demonstration
+!/data/
+!/data/*.json
+!/frontend/public/data/
+!/frontend/public/data/snapshot.json
+!/static-site/assets/
+!/static-site/assets/*.svg

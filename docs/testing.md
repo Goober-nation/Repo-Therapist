@@ -92,7 +92,7 @@ go run ./backend/grade-service/cmd/grading-request --org=examples --repo=vulnera
 ## 4. Пакетно: все репозитории-кандидаты
 
 `scripts/grade-candidates.sh` выполняет шаг 3 по очереди для каждого репозитория из
-`docs/candidate-repos.json` с `passes_full_criteria=true`:
+`data/candidate-repos.json` с `passes_full_criteria=true`:
 
 1. Если запущен контейнер `go-services`, он останавливается (в нём более старые сборки тех же
    сервисов, и он перехватывал бы сообщения пакета) и снова запускается при выходе из скрипта, в
@@ -234,7 +234,7 @@ gofmt -l backend         # не должно ничего вывести
 ## Тестовые репозитории для CI/CD
 
 Пять публичных репозиториев в `timoxa102928` с известной историей CI — идентификаторы и ожидаемые
-оценки см. в `docs/ci-mock-repos.json`. Нужен PAT владельца этой организации (`cicd/runs`
+оценки см. в `data/ci-mock-repos.json`. Нужен PAT владельца этой организации (`cicd/runs`
 доступен только владельцу).
 
 Офлайн-тесты на фикстурах (входят в обычный `go test ./...`):

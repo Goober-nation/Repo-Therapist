@@ -145,7 +145,7 @@ export default function TopBar({
                 : "Светлая"}
           </span>
         </button>
-        {yandexProfile ? (
+        {import.meta.env.MODE === "static" ? null : yandexProfile ? (
           <>
             <button
               className="topbar__account"

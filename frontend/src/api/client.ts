@@ -153,7 +153,7 @@ export class HttpRepoHealthApi {
 
   constructor(options: HttpRepoHealthApiOptions = {}) {
     this.baseUrl = (options.baseUrl ?? "/api").replace(/\/$/, "")
-    this.fetcher = options.fetcher ?? fetch.bind(globalThis)
+    this.fetcher = options.fetcher ?? ((...args) => globalThis.fetch(...args))
     this.timeoutMs = options.timeoutMs ?? 15000
   }
 

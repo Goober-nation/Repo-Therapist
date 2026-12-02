@@ -711,3 +711,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .search-result__meta { flex-direction: row; align-items: center; gap: 10px; }
   .search-result__score { margin-left: auto; }
 }
+
+.snapshot-banner { padding: 10px 20px; background: #e8f2ff; color: #173a67; font-size: 14px; text-align: center; }
+
+.static-deep-demo { margin-bottom: 20px; padding: 18px; border: 1px solid #b5cbe6; border-radius: 12px; background: #e8f2ff; color: #173a67; }
+.static-deep-demo p { margin: 8px 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .static-demo .page-content .card { animation: static-card-in 320ms ease-out both; }
+  @keyframes static-card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+}

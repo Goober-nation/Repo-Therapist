@@ -129,17 +129,21 @@ export function directRepository(text: string): RepoRef | null {
 }
 
 export function useRoute() {
-  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.pathname, window.location.search))
+  const staticMode = import.meta.env.MODE === "static"
+  const current = () => staticMode ? new URL(window.location.hash.slice(1) || "/", window.location.origin) : window.location
+  const [route, setRoute] = useState<Route>(() => parseRoute(current().pathname, current().search))
 
   useEffect(() => {
-    const sync = () => setRoute(parseRoute(window.location.pathname, window.location.search))
+    const sync = () => setRoute(parseRoute(current().pathname, current().search))
     window.addEventListener("popstate", sync)
-    return () => window.removeEventListener("popstate", sync)
+    window.addEventListener("hashchange", sync)
+    return () => { window.removeEventListener("popstate", sync); window.removeEventListener("hashchange", sync) }
   }, [])
 
   const navigate = useCallback((next: Route) => {
     const path = routePath(next)
-    if (path !== window.location.pathname + window.location.search) window.history.pushState(null, "", path)
+    if (staticMode) window.location.hash = path
+    else if (path !== window.location.pathname + window.location.search) window.history.pushState(null, "", path)
     setRoute(next)
     window.scrollTo(0, 0)
   }, [])

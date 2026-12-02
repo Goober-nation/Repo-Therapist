@@ -4,7 +4,7 @@
 # Usage: setup.sh [--force] <slug> <description> <mode> [outcomes...]
 # Needs SOURCECRAFT_PAT (owner of the org) in the environment. Idempotent by default: a repo that
 # already has content is left alone; --force re-pushes (history rewritten, NEW runs appended —
-# old runs stay, so expected scores in docs/ci-mock-repos.json may no longer hold).
+# old runs stay, so expected scores in data/ci-mock-repos.json may no longer hold).
 # The repos currently in use were created 2026-09-26 with the invocations in create-all.sh.
 #   mode: ci       -> config triggers on main, one push per outcome
 #         dormant  -> config triggers only on branch "never", runs never happen

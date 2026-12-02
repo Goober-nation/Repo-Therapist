@@ -166,7 +166,7 @@ export default function RepositoryOverviewPage({
                 Принудительно
               </label>
             )}
-            <Button
+            {import.meta.env.MODE !== "static" && <Button
               variant="primary"
               onClick={() => analysis.run({ force: forced })}
               disabled={analysis.isRunning}
@@ -177,7 +177,7 @@ export default function RepositoryOverviewPage({
               }
             >
               {analysis.isRunning ? "Анализ идёт…" : forced ? "Переоценить" : "Запустить анализ"}
-            </Button>
+            </Button>}
           </>
         }
       />
@@ -247,7 +247,7 @@ export default function RepositoryOverviewPage({
                   ? "Проект в хорошем состоянии"
                   : "Есть области для улучшения"}
             </h2>
-            <button
+            {import.meta.env.MODE !== "static" && <button
               type="button"
               className="button ai-summary-button"
               aria-expanded={summaryOpen}
@@ -261,7 +261,7 @@ export default function RepositoryOverviewPage({
               <span className="ai-summary-button__icon" aria-hidden="true">✦</span>
               {summaryOpen ? "Скрыть AI-сводку" : "Получить AI-сводку"}
               <span className="ai-summary-button__chevron" aria-hidden="true">▾</span>
-            </button>
+            </button>}
             <div
               id="ai-summary-content"
               className="health-card__summary-content"
@@ -433,7 +433,7 @@ export default function RepositoryOverviewPage({
 
       <AnalyticsSection analytics={analytics} isRunning={analysis.isRunning} />
 
-      {!isPrivate && repository.orgSlug && repository.repoSlug && (
+      {import.meta.env.MODE !== "static" && !isPrivate && repository.orgSlug && repository.repoSlug && (
         <BadgeSnippet org={repository.orgSlug} repo={repository.repoSlug} />
       )}
     </div>

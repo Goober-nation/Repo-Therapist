@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command: starts infra + services, grades every repo in docs/candidate-repos.json with
+# One command: starts infra + services, grades every repo in data/candidate-repos.json with
 # passes_full_criteria=true through the full Kafka flow, prints each grading.results message, then
 # stops the services. Runs sequentially: grading-request reads the next result on the topic, so
 # parallel requests would mix up results. Repos without a result are retried once at the end.
@@ -58,7 +58,7 @@ for p in "${PIDS[@]}"; do
 done
 
 REPOS=()
-while read -r line; do REPOS+=("$line"); done < <(jq -r '.repos[] | select(.passes_full_criteria) | "\(.org) \(.repo)"' "$ROOT/docs/candidate-repos.json")
+while read -r line; do REPOS+=("$line"); done < <(jq -r '.repos[] | select(.passes_full_criteria) | "\(.org) \(.repo)"' "$ROOT/data/candidate-repos.json")
 
 # run_pass label repos...: grades each "org repo" entry; failed ones end up in FAILED.
 FAILED=()

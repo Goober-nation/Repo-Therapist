@@ -1,7 +1,7 @@
 # CI/CD (15%, только приватная)
 
 **Статус: реализовано.** Проверено на 5 реальных тестовых репозиториях
-(`docs/ci-mock-repos.json`) как напрямую через код подсчёта, так и через полный конвейер
+(`data/ci-mock-repos.json`) как напрямую через код подсчёта, так и через полный конвейер
 repository-service → S3 → grade-service.
 
 ## Что измеряется
@@ -124,7 +124,7 @@ repository-service → S3 → grade-service.
 
 - Тесты на фикстурах: `backend/grade-service/internal/scoring/testdata/ci/*.json` +
   `cicd_test.go` — 14 сценариев, привязанных к реальным порогам из `config/grading.yaml`.
-- Реальные репозитории: `docs/ci-mock-repos.json` (green 100, red 20, flaky 8, dormant — нет
+- Реальные репозитории: `data/ci-mock-repos.json` (green 100, red 20, flaky 8, dormant — нет
   данных, none 0), создаются `scripts/mock-repos/create-all.sh`, проверяются `cicd_live_test.go`
   (`-tags live`). См. `docs/testing.md`.
 

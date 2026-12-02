@@ -1,10 +1,31 @@
+<p align="center"><img src="frontend/public/logo.svg" alt="Repo Therapist" width="96"></p>
+
 # Repo Therapist
 
-[![Repo Health](https://repo-therapist.alo.quest/api/badge/lct-hackaton-2026/case-18-repo-health-score-team-95.svg)](https://repo-therapist.alo.quest/repo/lct-hackaton-2026/case-18-repo-health-score-team-95)
+Repo Therapist оценивает состояние репозиториев SourceCraft, показывает рейтинг, разбивку по категориям и рекомендации. Сервисы собирают данные репозитория, рассчитывают оценки и предоставляют результаты через API и веб-интерфейс.
 
-<sub>Бейдж показывает `n/a`, пока этот репозиторий имеет видимость `internal`: бейдж и рейтинг учитывают только публичные репозитории.</sub>
+GitHub Pages показывает статический снимок: 20 выбранных публичных репозиториев и общую аналитику по всем публичным оценкам базы stage2. Новая оценка и вход в демонстрации недоступны. Для наглядности показанные баллы преобразованы по формуле `round(10 * sqrt(исходный балл))`: это демонстрационная шкала, а не новый расчет по метрикам. Исходные оценки и backend не изменены. Пример углубленной оценки помечен как условный.
 
-Стенд: [repo-therapist.alo.quest](https://repo-therapist.alo.quest)
+Локальная сборка демо: `cd frontend && pnpm install --frozen-lockfile && pnpm exec vite build --mode static`. Публикация настроена в `.github/workflows/pages.yml`; в настройках репозитория источник Pages должен быть GitHub Actions.
+
+![Схема архитектуры Repo Therapist](docs/assets/architecture.png)
+
+## Участники проекта
+
+- [DeBb1Kk](https://github.com/DeBb1Kk)
+- [mashulikch](https://github.com/mashulikch)
+- [shokkazz](https://github.com/shokkazz)
+- [Ta6leTkaa](https://github.com/Ta6leTkaa)
+
+---
+
+# Repo Therapist
+
+![Демонстрационный бейдж](static-site/assets/badge.svg)
+
+![Демонстрационный виджет](static-site/assets/widget.svg)
+
+Число на бейдже и виджете - демонстрационное, это не результат оценки репозитория.
 
 Сервис оценивает открытые репозитории SourceCraft по шкале 0–100 в шести категориях и объясняет,
 из чего сложилась оценка. Он также формирует приоритизированные рекомендации и позволяет
@@ -12,6 +33,8 @@
 репозитории.
 
 Разработан в рамках кейса Yandex Cloud «SourceCraft Repo Health».
+
+Документация: [docs/README.md](docs/README.md).
 
 ## Возможности
 
@@ -154,7 +177,7 @@ go build ./... && go test ./... && go vet ./...
 
 ## API
 
-HTTP API Gateway доступен по адресу `https://repo-therapist.alo.quest/api/`; через него работает и
+HTTP API Gateway доступен по адресу `http://localhost:8081/api/`; через него работает и
 фронтенд. Ключ не нужен: без заголовка `PAT` возвращаются публичные данные, с токеном SourceCraft в
 `PAT` — приватные. Лимиты: 60 запросов в минуту с одного IP и не больше 10 новых оценок за 10 минут
 на весь сервис.
@@ -178,7 +201,7 @@ HTTP API Gateway доступен по адресу `https://repo-therapist.alo.
 | `POST /api/auth/yandex` | `Authorization: OAuth <token>` | вход через Яндекс ID, cookie сессии |
 
 ```bash
-curl -s "https://repo-therapist.alo.quest/api/grading/likosov-ilia/vidpulse"
+curl -s "http://localhost:8081/api/grading/likosov-ilia/vidpulse"
 ```
 
 ### Аналитика платформы и выгрузка публичных оценок
@@ -190,8 +213,8 @@ curl -s "https://repo-therapist.alo.quest/api/grading/likosov-ilia/vidpulse"
 Как считается каждое число — в [platform-analytics.md](docs/platform-analytics.md).
 
 ```bash
-curl -s "https://repo-therapist.alo.quest/api/stats"
-curl -s -o grades.csv "https://repo-therapist.alo.quest/api/export/grades.csv"   # 5 запросов в минуту на IP
+curl -s "http://localhost:8081/api/stats"
+curl -s -o grades.csv "http://localhost:8081/api/export/grades.csv"   # 5 запросов в минуту на IP
 ```
 
 ### Доступ админа и журнал действий
@@ -218,16 +241,16 @@ curl -s -o grades.csv "https://repo-therapist.alo.quest/api/export/grades.csv"  
 `/api/score/...` — 300 запросов в минуту на IP (`PUBLIC_API_RATE_LIMIT`).
 
 ```bash
-curl -s "https://repo-therapist.alo.quest/api/score/likosov-ilia/vidpulse"
+curl -s "http://localhost:8081/api/score/likosov-ilia/vidpulse"
 # {"status":"FINISHED","score":..,"level":"healthy","categories":[{"id":"activity","score":..,"no_data":false},..],..}
 ```
 
 Вставка в README (бейдж, виджет с категориями, бейдж категории):
 
 ```markdown
-[![Repo Health](https://repo-therapist.alo.quest/api/badge/ORG/REPO.svg)](https://repo-therapist.alo.quest/repo/ORG/REPO)
-[![Repo Health](https://repo-therapist.alo.quest/api/widget/ORG/REPO.svg)](https://repo-therapist.alo.quest/repo/ORG/REPO)
-[![activity](https://repo-therapist.alo.quest/api/badge/ORG/REPO/activity.svg)](https://repo-therapist.alo.quest/repo/ORG/REPO)
+[![Repo Health](http://localhost:8081/api/badge/ORG/REPO.svg)](http://localhost:8081/repo/ORG/REPO)
+[![Repo Health](http://localhost:8081/api/widget/ORG/REPO.svg)](http://localhost:8081/repo/ORG/REPO)
+[![activity](http://localhost:8081/api/badge/ORG/REPO/activity.svg)](http://localhost:8081/repo/ORG/REPO)
 ```
 
 Готовые фрагменты для конкретного репозитория показывает его страница анализа.

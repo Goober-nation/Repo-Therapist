@@ -67,7 +67,7 @@ export default function Sidebar({
     <aside className="sidebar" id="app-sidebar">
       <div className="sidebar__caption">Рабочая область</div>
       <nav className="sidebar__nav" aria-label="Основная навигация">
-        {pageLinks.map((pageLink) => (
+        {pageLinks.filter((pageLink) => import.meta.env.MODE !== "static" || pageLink.id === "ranking" || pageLink.id === "analytics").map((pageLink) => (
           <button
             key={pageLink.id}
             className={`nav-link ${activePage === pageLink.id ? "nav-link--active" : ""}`}
